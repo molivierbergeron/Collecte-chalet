@@ -5,17 +5,17 @@
  "name": "Bacs de collecte",
  "one_liner": "Dit quel bac sortir au chalet ce soir, sans ouvrir le PDF de la Ville.",
  "status": "actif",
- "version": "Calendrier 2026",
+ "version": "Calendrier 2027",
  "posture": {
-  "verdict": "Entretenir avant décembre",
-  "why": "Le produit fait une seule chose et la fait bien. Son seul vrai risque : le calendrier s'arrête le 21 décembre et la page ne prévient pas."
+  "verdict": "Rien à faire avant décembre 2027",
+  "why": "Les calendriers 2026 et 2027 sont entrés et la page prévient 30 jours avant la fin du calendrier. Prochaine intervention : entrer le PDF 2028."
  },
- "doing": "Rien en cours. Trois petites corrections sont à faire avant le 1er décembre.",
- "headline": "Fonctionne. Le calendrier 2026 s'arrête le 21 décembre ; sans correction, la page affichera « aucune collecte » sans prévenir, puis une date de 2026 en janvier.",
+ "doing": "Rien en cours.",
+ "headline": "Fonctionne. Calendrier 2027 entré, avec le recyclage devancé au mercredi 30 décembre 2026. L'année suit l'horloge et la page prévient un mois avant la fin du calendrier.",
  "resume": [
   "Une page, aucun serveur : rien ne tourne en arrière-plan.",
   "Les dates viennent du PDF de la Ville de Saint-Gabriel (ville.stgabriel.qc.ca).",
-  "Chaque décembre : donner le nouveau PDF à l'IA, qui entre les dates en 15 minutes."
+  "Chaque décembre : donner le PDF de l'année suivante à l'IA, qui ajoute une année dans le fichier en 15 minutes."
  ],
  "links": [
   {
@@ -72,15 +72,16 @@
    "name": "Amélioration",
    "goal": "Passer l'année sans mentir.",
    "exit": "Avertissement dès le 1er décembre ; calendrier 2027 entré.",
-   "status": "en cours",
-   "note": "Échéance : 1er décembre."
+   "status": "fait",
+   "done_on": "2026-12-23"
   },
   {
    "id": "maturite",
    "name": "Maturité",
    "goal": "Rappeler la veille.",
    "exit": "—",
-   "status": "à venir"
+   "status": "en cours",
+   "note": "Attend ta décision sur le rappel la veille."
   }
  ],
  "objectives": [
@@ -90,45 +91,51 @@
    "why": "Le pire scénario : un écran qui dit « rien à sortir » alors que c'est faux, et le bac reste au garage.",
    "benefit": "fiabilite",
    "measure": "Réponse juste en tout temps",
-   "now": "Muet du 22 au 31 décembre ; année fausse en janvier ; plantage invisible",
+   "now": "Calendriers 2026 et 2027 entrés; avis un mois avant la fin; erreurs visibles",
    "target": "Avertissement dès le 1er décembre, erreurs visibles",
    "strategies": [
     {
      "id": "O1.S1",
      "title": "Corriger les trois pannes silencieuses",
      "why": "Trois corrections de quelques lignes, une seule session.",
-     "state": "active",
+     "state": "fait",
      "initiatives": [
       {
        "id": "c-annee",
        "title": "Afficher l'année réelle",
-       "status": "à faire",
+       "status": "fait",
        "owner": "ia",
        "benefit": "fiabilite",
        "phase": "amelioration",
        "effort": "XS",
-       "package": "c-p-decembre"
+       "package": "c-p-decembre",
+       "done_on": "2026-12-23",
+       "result": "Le bandeau affiche l'année de l'horloge, plus une constante."
       },
       {
        "id": "c-alerte",
        "title": "Avertir dès le 1er décembre que le calendrier finit",
-       "status": "à faire",
+       "status": "fait",
        "owner": "ia",
        "benefit": "fiabilite",
        "phase": "amelioration",
        "effort": "XS",
        "due": "2026-12-01",
-       "package": "c-p-decembre"
+       "package": "c-p-decembre",
+       "done_on": "2026-12-23",
+       "result": "Un avis apparaît 30 jours avant la dernière collecte entrée, puis reste après."
       },
       {
        "id": "c-plantage",
        "title": "Afficher un message si la page plante",
-       "status": "à faire",
+       "status": "fait",
        "owner": "ia",
        "benefit": "fiabilite",
        "phase": "amelioration",
        "effort": "XS",
-       "package": "c-p-decembre"
+       "package": "c-p-decembre",
+       "done_on": "2026-12-23",
+       "result": "Si le calcul plante, la page le dit et renvoie au site de la Ville."
       }
      ]
     },
@@ -136,29 +143,32 @@
      "id": "O1.S2",
      "title": "Entrer le calendrier 2027",
      "why": "Plus simple et plus sûr que de deviner une règle : l'IA transcrit le PDF en 15 minutes chaque année.",
-     "state": "à venir",
+     "state": "fait",
      "initiatives": [
       {
        "id": "c-2027",
        "title": "Récupérer le PDF 2027 de la Ville",
-       "status": "à faire",
+       "status": "fait",
        "owner": "externe",
        "benefit": "fiabilite",
        "phase": "amelioration",
        "effort": "XS",
        "minutes": 5,
        "due": "2026-12-15",
-       "detail": "Dès qu'il est publié sur ville.stgabriel.qc.ca."
+       "detail": "Dès qu'il est publié sur ville.stgabriel.qc.ca.",
+       "done_on": "2026-12-23",
+       "result": "PDF 2027 trouvé sur le site de la Ville le 23 décembre."
       },
       {
        "id": "c-transcrire",
        "title": "Entrer les dates 2027 depuis le PDF",
-       "status": "bloqué",
+       "status": "fait",
        "owner": "ia",
        "benefit": "fiabilite",
        "phase": "amelioration",
        "effort": "XS",
-       "blocked_by": "c-2027"
+       "done_on": "2026-12-23",
+       "result": "Dates 2027 entrées et vérifiées avec le calendrier de la MRC, plus le recyclage du 30 décembre 2026."
       }
      ]
     }
@@ -232,7 +242,7 @@
    "value": 3,
    "effort": "XS",
    "context": "Avant le 1er décembre",
-   "verdict": "Maintenant",
+   "verdict": "Fait",
    "why": "Évite que la page mente en décembre.",
    "benefit": "fiabilite"
   },
@@ -274,9 +284,9 @@
   }
  ],
  "next": {
-  "type": "package",
-  "ref": "c-p-decembre",
-  "why": "30 minutes d'IA évitent que la page mente en décembre."
+  "type": "decision",
+  "ref": "dec:c-rappel",
+  "why": "Le reste est fait ; le rappel la veille est la seule suite prévue."
  },
  "chain": [
   {
@@ -288,7 +298,7 @@
   {
    "label": "93 dates",
    "state": "fait",
-   "sub": "transcrites",
+   "sub": "2026 et 2027 transcrites",
    "note": ""
   },
   {
@@ -299,14 +309,14 @@
   },
   {
    "label": "Avertissement de fin d'année",
-   "state": "manquant",
-   "sub": "muet du 22 au 31 déc.",
+   "state": "fait",
+   "sub": "30 jours avant la fin",
    "note": ""
   },
   {
    "label": "Calendrier 2027",
-   "state": "ensuite",
-   "sub": "dès publication",
+   "state": "fait",
+   "sub": "entré le 23 déc. 2026",
    "note": ""
   },
   {
@@ -326,7 +336,7 @@
    "value": 3,
    "sessions": 0.5,
    "horizon": "Maintenant",
-   "first_step": "Lancer le lot « Préparer la fin d'année ».",
+   "first_step": "Fait le 23 décembre 2026 : calendrier 2027, année réelle, avis de fin, erreurs visibles.",
    "objective": "O1",
    "depends": [],
    "source": "repo",
@@ -372,8 +382,8 @@
   }
  ],
  "plan": {
-  "version": 4,
-  "updated_at": "2026-09-28T01:00",
+  "version": 5,
+  "updated_at": "2026-12-23T16:30",
   "updated_by": "Claude",
   "priorities_validated": false,
   "changes": [
@@ -386,10 +396,40 @@
     "version": 4,
     "date": "2026-09-28",
     "summary": "Chaîne de valeur et évolutions majeures en séquence (maintenant, ensuite, plus tard)."
+   },
+   {
+    "version": 5,
+    "date": "2026-12-23",
+    "summary": "Calendrier 2027 entré, recyclage du 30 décembre 2026 ajouté, année réelle, avis de fin de calendrier et erreurs visibles."
    }
   ]
  },
  "history": [
+  {
+   "date": "2026-12-23",
+   "title": "Calendrier 2027 et recyclage du 30 décembre 2026",
+   "pr": null
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Style Pilot : l'étiquette PRESS PLAY devient TO DO",
+   "pr": null
+  },
+  {
+   "date": "2026-11-16",
+   "title": "Kit Clarity : /next, /wrap, /map, style Pilot et chargement de la fiche au démarrage",
+   "pr": 4
+  },
+  {
+   "date": "2026-09-27",
+   "title": "Brancher le tableau de bord Umbrella",
+   "pr": 2
+  },
+  {
+   "date": "2026-09-05",
+   "title": "Mesure d'audience GoatCounter",
+   "pr": null
+  },
   {
    "date": "2026-07-31",
    "title": "Ne plus afficher une collecte le jour meme",
@@ -431,9 +471,9 @@
    "subject": "Mesure d'audience GoatCounter"
   },
   "last_human_commit": {
-   "sha": "26a1265",
-   "date": "2026-09-05",
-   "subject": "Mesure d'audience GoatCounter"
+   "sha": "ac5a2da",
+   "date": "2026-12-23",
+   "subject": "Calendrier 2027 et recyclage du 30 décembre 2026"
   },
   "commits_30d": 1,
   "human_commits_30d": 1,
