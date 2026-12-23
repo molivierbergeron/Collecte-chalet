@@ -10,28 +10,34 @@
   "verdict": "Rien à faire avant décembre 2027",
   "why": "Les calendriers 2026 et 2027 sont entrés et la page prévient 30 jours avant la fin du calendrier. Prochaine intervention : entrer le PDF 2028."
  },
- "doing": "Rien en cours.",
- "headline": "Fonctionne. Calendrier 2027 entré, avec le recyclage devancé au mercredi 30 décembre 2026. L'année suit l'horloge et la page prévient un mois avant la fin du calendrier.",
+ "doing": "Chalet : rien en cours. Maison : installer le widget sur l'iPhone (5 minutes).",
+ "headline": "Chalet : fonctionne, calendrier 2027 entré avec le recyclage devancé au mercredi 30 décembre 2026 ; la page prévient un mois avant la fin du calendrier. Maison (Villeray) : widget iPhone et rappel du mercredi 19 h prêts à installer.",
  "resume": [
   "Une page, aucun serveur : rien ne tourne en arrière-plan.",
   "Les dates viennent du PDF de la Ville de Saint-Gabriel (ville.stgabriel.qc.ca).",
-  "Chaque décembre : donner le PDF de l'année suivante à l'IA, qui ajoute une année dans le fichier en 15 minutes."
+  "Chaque décembre : donner le PDF de l'année suivante à l'IA, qui ajoute une année dans le fichier en 15 minutes.",
+  "Maison (Villeray) : un widget iPhone s'allume la semaine des ordures et un rappel arrive le mercredi à 19 h, sans serveur."
  ],
  "links": [
   {
+   "kind": "app",
    "label": "Ouvrir Quel bac ?",
-   "url": "https://molivierbergeron.github.io/Collecte-chalet/",
-   "kind": "app"
+   "url": "https://molivierbergeron.github.io/Collecte-chalet/"
   },
   {
+   "kind": "app",
+   "label": "Installer le widget Ordures maison",
+   "url": "https://claude.ai/artifact/Hr6ZJBEo7UPZG524M275s5"
+  },
+  {
+   "kind": "stats",
    "label": "Statistiques de visite",
-   "url": "https://mobergeron.goatcounter.com/",
-   "kind": "stats"
+   "url": "https://mobergeron.goatcounter.com/"
   },
   {
+   "kind": "code",
    "label": "Code sur GitHub",
-   "url": "https://github.com/molivierbergeron/Collecte-chalet",
-   "kind": "code"
+   "url": "https://github.com/molivierbergeron/Collecte-chalet"
   }
  ],
  "phases": [
@@ -200,6 +206,36 @@
        "blocked_by": "dec:c-rappel"
       }
      ]
+    },
+    {
+     "id": "O2.S2",
+     "initiatives": [
+      {
+       "benefit": "experience",
+       "done_on": "2026-11-12",
+       "effort": "S",
+       "id": "m-widget",
+       "owner": "ia",
+       "phase": "lancement",
+       "result": "Le widget s'allume du vendredi au jeudi midi avant chaque collecte, et une notification arrive la veille à 19 h.",
+       "status": "fait",
+       "title": "Widget iPhone « semaine des ordures » et rappel mercredi 19 h"
+      },
+      {
+       "benefit": "experience",
+       "detail": "Suivre la page « Ordures maison ».",
+       "effort": "XS",
+       "id": "m-installer",
+       "minutes": 5,
+       "owner": "marco",
+       "phase": "lancement",
+       "status": "à faire",
+       "title": "Installer le widget sur l'iPhone"
+      }
+     ],
+     "state": "active",
+     "title": "Maison (Villeray) : savoir sans ouvrir",
+     "why": "Les ordures passent aux deux semaines ; un signal sur l'écran verrouillé évite de se poser la question."
     }
    ]
   }
@@ -382,8 +418,8 @@
   }
  ],
  "plan": {
-  "version": 5,
-  "updated_at": "2026-12-23T16:30",
+  "version": 6,
+  "updated_at": "2026-12-23T16:40",
   "updated_by": "Claude",
   "priorities_validated": false,
   "changes": [
@@ -398,7 +434,12 @@
     "summary": "Chaîne de valeur et évolutions majeures en séquence (maintenant, ensuite, plus tard)."
    },
    {
-    "version": 5,
+    "date": "2026-11-11",
+    "summary": "Ajout du volet maison (Villeray) : widget iPhone de la semaine des ordures et rappel du mercredi 19 h.",
+    "version": 5
+   },
+   {
+    "version": 6,
     "date": "2026-12-23",
     "summary": "Calendrier 2027 entré, recyclage du 30 décembre 2026 ajouté, année réelle, avis de fin de calendrier et erreurs visibles."
    }
@@ -407,8 +448,13 @@
  "history": [
   {
    "date": "2026-12-23",
-   "title": "Calendrier 2027 et recyclage du 30 décembre 2026",
+   "title": "Fiche : réintégrer le volet maison (Villeray) du tableau de bord",
    "pr": null
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Calendrier 2027 et recyclage du 30 décembre 2026",
+   "pr": 6
   },
   {
    "date": "2026-12-13",
@@ -471,9 +517,9 @@
    "subject": "Mesure d'audience GoatCounter"
   },
   "last_human_commit": {
-   "sha": "ac5a2da",
+   "sha": "3b7a51c",
    "date": "2026-12-23",
-   "subject": "Calendrier 2027 et recyclage du 30 décembre 2026"
+   "subject": "Fiche : réintégrer le volet maison (Villeray) du tableau de bord"
   },
   "commits_30d": 1,
   "human_commits_30d": 1,
